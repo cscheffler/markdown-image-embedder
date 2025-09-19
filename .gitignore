@@ -1,0 +1,20 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+
+# Packaging / build artifacts
+dist/
+build/
+*.egg-info/
+
+# Environments
+.venv/
+.env
+
+# macOS / system artefacts
+.DS_Store
+
+# Project-specific
+Library/
+Users/
+output_*.png

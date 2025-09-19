@@ -12,15 +12,15 @@
 
 ## Installation
 1. Ensure you have Python 3.8 or newer installed.
-2. Install the (optional but recommended) dependencies:
+2. Install the tool (and optional dependencies) into your environment:
    ```bash
-   pip install -r requirements.txt
+   pip install .[resize]
    ```
-   Installing Pillow enables the resizing and max-bytes features. If you only need to inline images without resizing, Pillow is not strictly required.
+   This installs the package along with Pillow so the resizing and max-bytes features work. If you only need basic embedding, `pip install .` is enough.
 
 ## Usage
 ```
-python3 embed_images.py [-h] [--max-width MAX_WIDTH] [--max-height MAX_HEIGHT]
+markdown-image-embedder [-h] [--max-width MAX_WIDTH] [--max-height MAX_HEIGHT]
                         [--max-bytes MAX_BYTES] path/to/file.md
 ```
 
@@ -36,12 +36,12 @@ python3 embed_images.py [-h] [--max-width MAX_WIDTH] [--max-height MAX_HEIGHT]
 ### Examples
 Embed all local images without resizing:
 ```bash
-python3 embed_images.py docs/report.md
+markdown-image-embedder docs/report.md
 ```
 
 Embed images, constraining them to 1200px wide and 300kB of Base64 data:
 ```bash
-python3 embed_images.py --max-width 1200 --max-bytes 300000 docs/report.md
+markdown-image-embedder --max-width 1200 --max-bytes 300000 docs/report.md
 ```
 
 ### Notes
@@ -51,3 +51,9 @@ python3 embed_images.py --max-width 1200 --max-bytes 300000 docs/report.md
 
 ## License
 MIT License
+
+## Development
+- Run the smoke tests before pushing changes:
+  ```bash
+  python3 -m unittest discover -s tests
+  ```

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markdown-image-embedder"
+version = "0.1.0"
+description = "Embed local images into Markdown files as data URIs."
+readme = "README.md"
+authors = [{ name = "Carl Scheffler", email = "carl.scheffler@gmail.com" }]
+license = { file = "LICENSE.md" }
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+resize = ["pillow>=10.0.0"]
+
+[project.scripts]
+markdown-image-embedder = "embed_images:main"
+
+[tool.setuptools]
+py-modules = ["embed_images"]
